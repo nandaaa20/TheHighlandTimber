@@ -1,51 +1,32 @@
 # The Highland Timber
 
-A bilingual (English / Indonesian) frontend portfolio prototype for **The Highland Timber**, a twelve-cabin mountain lodge at 2,140 meters elevation. Built with React 19, TypeScript, Vite, and Tailwind CSS v4.
+A bilingual reservation prototype for a 12-cabin mountain lodge. Browse cabins, check availability, and manage a simulated stay. Built with React, TypeScript, Vite, and Tailwind CSS.
 
-## Features
+## Try the guided demo
 
-- **Room Directory & Comparison:** Filter suites, lofts, villas, and chalets by category or guest capacity, sort by price or floor area, save favorites, and compare up to 3 rooms side by side.
-- **Availability & Booking Flow:** Interactive date-range calendar with per-night availability across 12 cabins, guest stepper presets, optional add-ons, automatic 10% Long-Stay discount (4+ nights), promo codes (`HIGHLAND15`, `WINTER20`), and printable E-Voucher.
-- **My Stays Management:** Local browser persistence (`localStorage`) with search, status filtering (`All / Confirmed / Cancelled`), and conflict-aware date rescheduling.
-- **Bilingual & Dual Currency:** Choose English or Indonesian independently of USD or IDR.
-- **Photo Gallery & Lightbox:** Filterable 9-photo architectural and facility gallery with keyboard-accessible fullscreen lightbox.
+1. On the home page, select **Try the guided demo**. The scenario starts with four guests, four nights, and Summit Chalet full for one of those nights.
+2. Choose **Ridge Panorama Villa** for the same dates. Use the sample guest details, then confirm and open the sample voucher. The total is **US$3,560**.
+3. In **My Stays**, shorten the reservation to three nights. The 10% long-stay discount no longer applies, and the total falls to **US$2,967**.
+4. Restart the demo to repeat the scenario, or exit to return to your regular search and stays.
 
-## Guided portfolio demo
+Availability is checked for each night from check-in up to checkout. Rescheduling keeps the original cabin and add-on rates. Standard reservations are stored in the browser, and guided demo data is scoped to the tab.
 
-1. From the home page, choose **Try the guided demo**. Summit is full for one night of a four-night trip for four guests.
-2. Choose Ridge for the same dates, use the sample guest details, and confirm. Open the sample voucher to see the USD 3,560 total.
-3. In **My Stays**, reschedule to three nights. The 10% long-stay discount expires and the total becomes USD 2,967, a saving of USD 593 including tax and service.
-4. Restart the demo to repeat the scenario or exit to restore your ordinary search and stays.
-
-The four room types represent 12 cabins. Each booking uses one unit from check-in through the night before checkout. Counting occupancy per night lets overlapping stays share a room type up to its unit count. A booking keeps its room and add-on prices when the guest moves dates.
-
-Reservations are simulated in the browser. Ordinary stays use local storage. Open tabs pick up saved changes, but simultaneous writes are outside the prototype’s scope. The guided demo uses tab session storage and its example occupancy stays out of your ordinary history.
-
-## Local Development
+## Run locally
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## Scripts
+| Command | What it does |
+| --- | --- |
+| `npm run test:run` | Runs the unit and integration tests once. |
+| `npm run typecheck` | Checks TypeScript types. |
+| `npm run build` | Builds the production bundle in `dist/`. |
+| `npm run preview` | Serves the production build locally. |
 
-- `npm run dev` — Start local Vite dev server
-- `npm run test:run` — Run Vitest unit and integration suite once
-- `npm run typecheck` — Run TypeScript type checking (`tsc -b`)
-- `npm run build` — Type-check and build production bundle to `dist/`
+## Where to look
 
-## Project Structure
-
-```text
-public/
-  images/          # 9 lodge, room, dining, thermal pool, and trail photographs
-src/
-  __tests__/       # Vitest unit & React Testing Library integration tests
-  components/      # Layout, room cards, booking modals, and picker controls
-  context/         # Booking, currency/locale, wishlist/compare, and toast state
-  data/            # Room, add-on, experience, review, and gallery datasets
-  i18n/            # EN / ID translation dictionaries
-  pages/           # Route pages (Home, Rooms, Detail, Experiences, Gallery, Book, Reservations, Contact)
-  utils/           # Pricing, date math, availability checks, and motion presets
-```
+- [Booking rules](src/utils/booking.ts) cover nightly availability, promotions, and totals.
+- [Booking state](src/context/BookingContext.tsx) manages reservations and the guided demo.
+- [Integration tests](src/__tests__/BookingFlow.test.tsx) cover reservation, rescheduling, demo isolation, and voucher restoration.
