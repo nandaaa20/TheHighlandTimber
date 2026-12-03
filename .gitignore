@@ -34,3 +34,6 @@ Thumbs.db
 
 # Local implementation notes
 /docs/superpowers/
+
+# Local Vercel project link
+.vercel/
