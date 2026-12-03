@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-ivory: #FAF9F7;
+  --color-stone-warm: #F3F1ED;
+  --color-stone-border: #E5E1DA;
+  --color-pine-950: #141311;
+  --color-pine-900: #1C1A17;
+  --color-pine-800: #2D2A26;
+  --color-pine-700: #254034;
+  --color-cedar-700: #8A4D1E;
+  --color-cedar-600: #A85E25;
+  --color-cedar-100: #F6ECE1;
+  --color-brass-500: #C88A44;
+  --color-ink-900: #181715;
+  --color-ink-700: #4A4640;
+  --color-ink-600: #6E685F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink-900);
+    scroll-behavior: smooth;
+    caret-color: var(--color-cedar-600);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1, h2, .font-display {
+    letter-spacing: -0.03em;
+  }
+
+  h1 {
+    line-height: 1.08;
+  }
+
+  h3, h4 {
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cedar-600);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-stone-warm);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #CCC6BC;
+    border-radius: 9999px;
+    border: 2px solid var(--color-stone-warm);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cedar-600);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-voucher-root,
+  .print-voucher-root * {
+    visibility: visible;
+  }
+  .print-voucher-root {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 24px;
+    background: #ffffff !important;
+    color: #151412 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
